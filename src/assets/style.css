@@ -1,0 +1,38 @@
+:root {
+  --bg-primary: #0f1117;
+  --bg-secondary: #1a1d27;
+  --bg-card: #22263a;
+  --text-primary: #e4e6f0;
+  --text-secondary: #8b8fa3;
+  --accent-blue: #4a9eff;
+  --accent-green: #34d399;
+  --accent-red: #f87171;
+  --accent-orange: #fb923c;
+  --border-color: #2d3148;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+}
+
+/* Simulation table row highlights */
+.hit-row {
+  background-color: rgba(52, 211, 153, 0.15) !important;
+  transition: background-color 0.3s ease;
+}
+
+.miss-row {
+  background-color: rgba(251, 146, 60, 0.15) !important;
+  transition: background-color 0.3s ease;
+}
+
+.log-entry-hit {
+  color: var(--accent-green);
+}
+
+.log-entry-miss {
+  color: var(--accent-orange);
+}
