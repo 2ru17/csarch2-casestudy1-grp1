@@ -1,8 +1,8 @@
 import type { SimParams } from '../types';
 
 export function isPowerOfTwo(n: number): boolean {
-  // TODO (Member 2): Return true if n is a power of 2
-  return true;
+  if (n <= 0) return false;
+  return (n & (n - 1)) === 0;
 }
 
 export function validateParams(p: SimParams): { valid: boolean; errors: Record<string, string> } {
