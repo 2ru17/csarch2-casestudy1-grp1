@@ -3,7 +3,7 @@
 ## Team Members & Task Assignments
 
 1. **Neil Jr. Gutang** — Project Setup + App Shell + Mantine Theme
-2. **[Member 2 Name Here]** — Simulation Engine (Core Logic)
+2. **Allisha Kate Wong** — Simulation Engine (Core Logic)
 3. **[Member 3 Name Here]** — Sequence Generator + Input Panel
 4. **Myrvin Quijano** — Cache Table + Trace Controls
 5. **[Member 5 Name Here]** — Trace Log + Stats Card + README
