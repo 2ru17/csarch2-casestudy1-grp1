@@ -2,11 +2,11 @@
 
 ## Team Members & Task Assignments
 
-1. **Neil Jr. Gutang** — Project Setup + App Shell + Mantine Theme
-2. **Allisha Kate Wong** — Simulation Engine (Core Logic)
-3. **[Member 3 Name Here]** — Sequence Generator + Input Panel
-4. **Myrvin Quijano** — Cache Table + Trace Controls
-5. **[Member 5 Name Here]** — Trace Log + Stats Card + README
+1. **Neil Jr. Gutang** — [x] Project Setup + App Shell + Mantine Theme
+2. **Allisha Kate Wong** — [x] Simulation Engine (Core Logic)
+3. **[Member 3 Name Here]** — [ ] Sequence Generator + Input Panel
+4. **Myrvin Quijano** — [ ] Cache Table + Trace Controls
+5. **[Member 5 Name Here]** — [ ] Trace Log + Stats Card + README
 
 
 
@@ -732,7 +732,7 @@ For **any Random test**:
 | Phase | Tasks | Who | Target |
 |---|---|---|---|
 | Phase 1 | Project scaffold + `types.ts` + engine logic + sequence generators | Members 1, 2, 3 | Day 1 |
-| Phase 2 | Vue components | Members 4, 5 | Day 1-2 |
+| Phase 2 | React components | Members 4, 5 | Day 1-2 |
 | Phase 3 | Integration and wiring | All | Day 2 |
 | Phase 4 | UI polish and bug fixes | All | Day 3 |
 | Phase 5 | Deploy, screenshots, video, README | Member 5 + team | Day 3-4 |
