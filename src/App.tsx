@@ -141,10 +141,18 @@ function App() {
         {result && (
           <Grid>
             <Grid.Col span={6}>
-              <StatsCard label="FA + LRU" stats={result.lruStats} />
+              <StatsCard 
+                label="FA + LRU" 
+                stats={result.lruStats} 
+                isBetter={result.lruStats.hitRate > result.mruStats.hitRate}
+              />
             </Grid.Col>
             <Grid.Col span={6}>
-              <StatsCard label="FA + MRU" stats={result.mruStats} />
+              <StatsCard 
+                label="FA + MRU" 
+                stats={result.mruStats} 
+                isBetter={result.mruStats.hitRate > result.lruStats.hitRate}
+              />
             </Grid.Col>
           </Grid>
         )}
