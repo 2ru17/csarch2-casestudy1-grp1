@@ -45,8 +45,9 @@ export function CacheTable({ label, cacheState, highlightIndex, isHit }: CacheTa
                 <Table.Td>{idx}</Table.Td>
                 <Table.Td>
                   <Badge
-                    color={line.valid ? 'blue' : 'gray'}
+                    color={line.valid ? 'brutTeal' : 'brutPink'}
                     variant={line.valid ? 'filled' : 'outline'}
+                    autoContrast
                     size="sm"
                   >
                     {line.valid ? 'Yes' : 'No'}

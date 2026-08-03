@@ -50,6 +50,7 @@ export function TraceControls({
 
           <ActionIcon
             variant="filled"
+            color="brutBlue"
             size="lg"
             aria-label={isPlaying ? 'Pause' : 'Play'}
             disabled={!hasSteps}
@@ -69,7 +70,8 @@ export function TraceControls({
           </Button>
 
           <Button
-            variant="light"
+            variant="outline"
+            color="brutCoral"
             size="xs"
             leftSection={<IconPlayerTrackNextFilled size={16} />}
             disabled={!hasSteps || isLastStep}
@@ -80,7 +82,7 @@ export function TraceControls({
         </Group>
       </Group>
 
-      <Progress value={progressValue} size="sm" radius="xl" transitionDuration={200} />
+      <Progress value={progressValue} size="xl" radius={0} transitionDuration={200} />
     </Stack>
   );
 }

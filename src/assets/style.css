@@ -1,14 +1,66 @@
 :root {
-  --bg-primary: #0f1117;
-  --bg-secondary: #1a1d27;
-  --bg-card: #22263a;
-  --text-primary: #e4e6f0;
-  --text-secondary: #8b8fa3;
-  --accent-blue: #4a9eff;
-  --accent-green: #34d399;
-  --accent-red: #f87171;
-  --accent-orange: #fb923c;
-  --border-color: #2d3148;
+  --bg-primary: #f5f5dc;
+  --bg-secondary: #ede8d0;
+  --bg-card: #f9f9e8;
+  --text-primary: #0a0a0a;
+  --text-secondary: #55524a;
+  --accent-blue: #3a6ea5;
+  --accent-green: #1f9d63;
+  --accent-red: #d9534f;
+  --accent-orange: #c2620a;
+  --border-color: #000000;
+
+  /* Neo-brutalist structural tokens: literal paper-beige surface with
+     thick black strokes, matching the reference sheet exactly. */
+  --stroke: #000000;
+  --stroke-heavy: #000000;
+  --stroke-width: 3px;
+
+}
+
+/* Mantine hardcodes each component's border color to its own private CSS
+   variable (--paper-border-color, --table-border-color, --input-bd, ...)
+   rather than reading the shared --mantine-color-default-border token, so
+   each one needs a direct override. Targeted at the stable unhashed class
+   names Mantine always emits alongside its hashed CSS-module classes.
+   !important: MantineProvider's runtime <style> tag loads after this
+   stylesheet and would otherwise win the cascade at equal specificity. */
+.mantine-Paper-root {
+  --paper-border-color: var(--stroke) !important;
+}
+
+/* Soften card surfaces to a warm off-white instead of pure white, so they
+   don't glare against the beige page background. Global body/surface
+   variable, so this covers Card and Paper in one place. */
+html {
+  --mantine-color-body: var(--bg-card) !important;
+}
+
+.mantine-Table-table {
+  --table-border-color: var(--stroke) !important;
+}
+
+.mantine-Input-input {
+  --input-bd: var(--stroke) !important;
+}
+
+.mantine-Button-root {
+  --button-bd: 2px solid var(--stroke) !important;
+  font-weight: 700;
+}
+
+.mantine-ActionIcon-root {
+  --ai-bd: 2px solid var(--stroke) !important;
+}
+
+.mantine-Badge-root {
+  --badge-bd: 2px solid var(--stroke) !important;
+}
+
+/* Squared, hard-bordered progress track instead of a soft rounded bar. */
+.mantine-Progress-root {
+  border: 2px solid var(--stroke);
+  padding: 2px;
 }
 
 body {
@@ -18,21 +70,41 @@ body {
   padding: 0;
 }
 
-/* Simulation table row highlights */
+/* Thicken every bordered surface to match the neo-brutalist stroke rule. */
+[data-with-border] {
+  border-width: var(--stroke-width) !important;
+}
+
+.mantine-Table-table[data-with-table-border] {
+  border-width: var(--stroke-width) !important;
+}
+
+.mantine-Table-th,
+.mantine-Table-td[data-with-column-border] {
+  border-width: 2px !important;
+}
+
+.mantine-Table-th {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Simulation table row highlights: blue = hit, coral = miss/eviction. */
 .hit-row {
-  background-color: rgba(52, 211, 153, 0.15) !important;
+  background-color: rgba(58, 110, 165, 0.18) !important;
   transition: background-color 0.3s ease;
 }
 
 .miss-row {
-  background-color: rgba(251, 146, 60, 0.15) !important;
+  background-color: rgba(217, 83, 79, 0.18) !important;
   transition: background-color 0.3s ease;
 }
 
 .log-entry-hit {
-  color: var(--accent-green);
+  color: var(--accent-blue);
 }
 
 .log-entry-miss {
-  color: var(--accent-orange);
+  color: var(--accent-red);
 }

@@ -124,7 +124,13 @@ export function InputPanel({ onRun }: InputPanelProps) {
 
         <SequencePreview sequence={previewSequence} />
 
-        <Button onClick={() => onRun(params)} disabled={!valid} fullWidth>
+        <Button
+          onClick={() => onRun(params)}
+          disabled={!valid}
+          fullWidth
+          size="md"
+          styles={{ label: { textTransform: 'uppercase', letterSpacing: '0.04em' } }}
+        >
           Run Simulation
         </Button>
       </Stack>
