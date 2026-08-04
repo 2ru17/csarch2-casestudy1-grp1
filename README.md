@@ -7,7 +7,8 @@
 * **Member 4:** Winelle Tolentino
 * **Member 5:** Allisha Kate Wong
 
-**Deployment Link:** [Insert GitHub Pages link here]
+**Deployment Link:** [Website](https://2ru17.github.io/csarch2-casestudy1-grp1/)
+
 **YouTube Walkthrough:** [Insert YouTube video link here]
 
 ## Cache Simulation Specifications
