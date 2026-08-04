@@ -9,7 +9,7 @@
 
 **Deployment Link:** [Website](https://2ru17.github.io/csarch2-casestudy1-grp1/)
 
-**YouTube Walkthrough:** [Insert YouTube video link here]
+**YouTube Walkthrough:** [YouTube Link](https://youtu.be/p3HD6ZNM9sQ)
 
 ## Cache Simulation Specifications
 * **Machine:** Machine 6
