@@ -5,8 +5,8 @@
 1. **Neil Jr. Gutang** — [x] Project Setup + App Shell + Mantine Theme
 2. **Allisha Kate Wong** — [x] Simulation Engine (Core Logic)
 3. **Roberta Netanya Tan** — [x] Sequence Generator + Input Panel
-4. **Myrvin Quijano** — [ ] Cache Table + Trace Controls
-5. **[Member 5 Name Here]** — [ ] Trace Log + Stats Card + README
+4. **Myrvin Quijano** — [x] Cache Table + Trace Controls
+5. **Winelle Tolentino** — [x] Trace Log + Stats Card + README
 
 
 
