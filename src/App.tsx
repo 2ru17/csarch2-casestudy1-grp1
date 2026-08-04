@@ -94,13 +94,21 @@ function App() {
         {/* Top: Inputs */}
         <InputPanel onRun={handleRun} />
 
+        {/* Empty State */}
+        {!result && (
+          <Paper shadow="sm" p="xl" radius="md" withBorder style={{ textAlign: 'center' }}>
+            <Title order={3} mb="sm">Ready to Simulate</Title>
+            <Text c="dimmed">Configure your system parameters above and click "Run Simulation" to see the cache trace and statistics.</Text>
+          </Paper>
+        )}
+
         {/* Middle: Simulation View (only show if we have run the simulation) */}
         {result && (
           <Paper shadow="sm" p="lg" radius="md" withBorder>
             <Title order={3} mb="lg">Simulation Trace</Title>
             
             <Grid mb="lg">
-              <Grid.Col span={6}>
+              <Grid.Col span={{ base: 12, lg: 6 }}>
                 <CacheTable 
                   label="FA + LRU" 
                   cacheState={lruCurrentSnap?.cacheSnapshot} 
@@ -108,7 +116,7 @@ function App() {
                   isHit={lruCurrentSnap?.isHit || false}
                 />
               </Grid.Col>
-              <Grid.Col span={6}>
+              <Grid.Col span={{ base: 12, lg: 6 }}>
                 <CacheTable 
                   label="FA + MRU" 
                   cacheState={mruCurrentSnap?.cacheSnapshot} 
@@ -140,14 +148,14 @@ function App() {
         {/* Bottom: Statistics */}
         {result && (
           <Grid>
-            <Grid.Col span={6}>
+            <Grid.Col span={{ base: 12, lg: 6 }}>
               <StatsCard 
                 label="FA + LRU" 
                 stats={result.lruStats} 
                 isBetter={result.lruStats.hitRate > result.mruStats.hitRate}
               />
             </Grid.Col>
-            <Grid.Col span={6}>
+            <Grid.Col span={{ base: 12, lg: 6 }}>
               <StatsCard 
                 label="FA + MRU" 
                 stats={result.mruStats} 

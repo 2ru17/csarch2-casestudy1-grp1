@@ -47,6 +47,19 @@ html {
 .mantine-Button-root {
   --button-bd: 2px solid var(--stroke) !important;
   font-weight: 700;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  box-shadow: 4px 4px 0px 0px var(--stroke);
+}
+
+.mantine-Button-root:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px 0px var(--stroke) !important;
+}
+
+.mantine-Button-root:disabled {
+  box-shadow: 0px 0px 0px 0px var(--stroke);
+  transform: translate(4px, 4px);
+  opacity: 0.6;
 }
 
 .mantine-ActionIcon-root {
@@ -90,14 +103,21 @@ body {
   letter-spacing: 0.02em;
 }
 
+/* Give the table rows a zebra-striping effect using the secondary beige */
+.mantine-Table-tr:nth-of-type(even) {
+  background-color: var(--bg-secondary);
+}
+
 /* Simulation table row highlights: blue = hit, coral = miss/eviction. */
 .hit-row {
-  background-color: rgba(58, 110, 165, 0.18) !important;
+  background-color: rgba(58, 110, 165, 0.4) !important;
+  border-left: 4px solid var(--accent-blue);
   transition: background-color 0.3s ease;
 }
 
 .miss-row {
-  background-color: rgba(217, 83, 79, 0.18) !important;
+  background-color: rgba(217, 83, 79, 0.4) !important;
+  border-left: 4px solid var(--accent-red);
   transition: background-color 0.3s ease;
 }
 

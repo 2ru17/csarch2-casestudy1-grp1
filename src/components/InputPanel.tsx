@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Card, Title, Button, Stack, Grid, NumberInput, TextInput, Select } from '@mantine/core';
+import { Card, Title, Button, Stack, Grid, NumberInput, TextInput, Select, Tooltip } from '@mantine/core';
+import { IconInfoCircle } from '@tabler/icons-react';
 import type { SimParams } from '../types';
 import { validateParams } from '../logic/utils';
 import { generateSequence } from '../logic/sequenceGenerator';
@@ -10,6 +11,15 @@ interface InputPanelProps {
 }
 
 const MAIN_MEMORY_BLOCKS = 1024;
+
+const LabelWithTooltip = ({ label, tooltip }: { label: string; tooltip: string }) => (
+  <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+    {label}
+    <Tooltip label={tooltip} position="top" withArrow multiline w={250}>
+      <IconInfoCircle size={14} style={{ cursor: 'help', opacity: 0.7 }} />
+    </Tooltip>
+  </span>
+);
 
 const defaultParams: SimParams = {
   blockSize: 16,
@@ -47,7 +57,7 @@ export function InputPanel({ onRun }: InputPanelProps) {
         <Grid>
           <Grid.Col span={{ base: 12, sm: 6 }}>
             <NumberInput
-              label="Block Size (words)"
+              label={<LabelWithTooltip label="Block Size (words)" tooltip="Size of a single cache block/line. Determines how much data is fetched from memory on a cache miss. Must be a power of 2." />}
               min={2}
               step={1}
               value={params.blockSize}
@@ -58,7 +68,7 @@ export function InputPanel({ onRun }: InputPanelProps) {
 
           <Grid.Col span={{ base: 12, sm: 6 }}>
             <NumberInput
-              label="Number of Cache Blocks"
+              label={<LabelWithTooltip label="Number of Cache Blocks" tooltip="Total number of blocks the cache can hold. Together with block size, this determines the total cache capacity. Must be a power of 2." />}
               min={4}
               step={1}
               value={params.numCacheBlocks}
@@ -73,7 +83,7 @@ export function InputPanel({ onRun }: InputPanelProps) {
 
           <Grid.Col span={{ base: 12, sm: 6 }}>
             <Select
-              label="Read Policy"
+              label={<LabelWithTooltip label="Read Policy" tooltip="Non-load-through adds hit time to the miss penalty. Load-through forwards data directly to CPU from memory, saving the extra hit time." />}
               data={[
                 { value: 'non-load-through', label: 'Non-load-through' },
                 { value: 'load-through', label: 'Load-through' },
@@ -109,7 +119,7 @@ export function InputPanel({ onRun }: InputPanelProps) {
 
           <Grid.Col span={12}>
             <Select
-              label="Test Case"
+              label={<LabelWithTooltip label="Test Case" tooltip="Sequential: Sweeps up to 2n blocks. Mid-repeat: Contains sub-sequence repetitions. Random: 64 fully random accesses." />}
               data={[
                 { value: 'sequential', label: 'Sequential' },
                 { value: 'mid-repeat', label: 'Mid-repeat Blocks' },
@@ -129,6 +139,7 @@ export function InputPanel({ onRun }: InputPanelProps) {
           disabled={!valid}
           fullWidth
           size="md"
+          color="brutTeal.6"
           styles={{ label: { textTransform: 'uppercase', letterSpacing: '0.04em' } }}
         >
           Run Simulation
