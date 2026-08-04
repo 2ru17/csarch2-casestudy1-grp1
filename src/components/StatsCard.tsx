@@ -22,7 +22,7 @@ export function StatsCard({ label, stats, isBetter }: StatsCardProps) {
 
   return (
     <Card shadow="sm" p="lg" radius="md" withBorder h="100%">
-      <Group justify="apart" mb="md">
+      <Group justify="space-between" mb="md">
         <Title order={4}>{label} Statistics</Title>
         {isBetter && <Badge color="green" size="lg">Better Hit Rate</Badge>}
       </Group>
